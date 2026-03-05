@@ -3,7 +3,10 @@
 """
 from fastapi import APIRouter, Depends
 
+import asyncpg
+
 from app.auth.deps import require_telegram_init_data
+from app.db.session import get_db
 
 router = APIRouter()
 
@@ -25,3 +28,15 @@ def list_sessions(_: str = Depends(require_telegram_init_data)):
 def list_tables(_: str = Depends(require_telegram_init_data)):
     """Список столов для бронирования (заглушка)."""
     return {"tables": []}
+
+
+@router.get("/players")
+async def list_players(conn: asyncpg.Connection = Depends(get_db)):
+    """Список игроков (публичный, для главной страницы)."""
+    rows = await conn.fetch(
+        "SELECT id, name, avatar_color FROM players ORDER BY id"
+    )
+    return [
+        {"id": r["id"], "name": r["name"], "avatar_color": r["avatar_color"]}
+        for r in rows
+    ]
