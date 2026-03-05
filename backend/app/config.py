@@ -11,8 +11,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # База данных
-    database_url: str = "postgresql+asyncpg://user:password@localhost:5432/miniapp"
+    # База данных (значения по умолчанию совпадают с docker-compose postgres)
+    database_url: str = "postgresql+asyncpg://miniapp:miniapp@localhost:5432/miniapp"
 
     # Telegram Bot (для проверки initData)
     telegram_bot_token: str = ""
